@@ -1,103 +1,140 @@
-import Image from "next/image";
+import { Calendar, Users, Play } from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+const Page = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="w-full pt-16 min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative w-full h-screen flex flex-col justify-center items-center bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-20 left-20 w-32 h-32 bg-purple-600 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-40 right-20 w-48 h-48 bg-blue-600 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-indigo-600 rounded-full blur-2xl"></div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+        {/* Main Content */}
+        <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+          <h1 className="text-6xl md:text-7xl font-bold text-gray-800 mb-6 leading-tight">
+            Connect, Share, and Discover
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+            Join a vibrant community of TV and movie enthusiasts. Your next
+            favorite show is just a recommendation away.
+          </p>
+          <Link
+            href={"/shows"}
+            className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-4 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+          >
+            Sign Up for Free
+          </Link>
+        </div>
+
+        {/* Floating Elements */}
+        <div className="absolute top-1/4 left-10 animate-pulse delay-1000">
+          <div className="w-16 h-16 bg-purple-200 rounded-lg flex items-center justify-center shadow-lg">
+            <Play className="w-8 h-8 text-purple-600" />
+          </div>
+        </div>
+        <div className="absolute top-1/3 right-16 animate-pulse delay-2000">
+          <div className="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center shadow-lg">
+            <Users className="w-6 h-6 text-blue-600" />
+          </div>
+        </div>
+        <div className="absolute bottom-1/4 left-1/4 animate-pulse">
+          <div className="w-14 h-14 bg-indigo-200 rounded-lg flex items-center justify-center shadow-lg">
+            <Calendar className="w-7 h-7 text-indigo-600" />
+          </div>
+        </div>
+      </div>
+
+      {/* Features Section */}
+      <div className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-12">
+            {/* Feature 1 */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <Calendar className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                Share Your Journey
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Document your viewing history, rate your favorite shows and
+                movies, and share your thoughts with the community.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <Users className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                Discover & Connect
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Connect with friends, join discussions, and explore a vast
+                library of content to find your next watch.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <Play className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                Personalized Recommendations
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Receive tailored recommendations based on your viewing habits
+                and preferences, ensuring you never miss out.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-50 py-12 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex space-x-8 mb-4 md:mb-0">
+              <a
+                href="#"
+                className="text-gray-600 hover:text-purple-600 transition-colors"
+              >
+                About
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 hover:text-purple-600 transition-colors"
+              >
+                Contact
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 hover:text-purple-600 transition-colors"
+              >
+                Terms of Service
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 hover:text-purple-600 transition-colors"
+              >
+                Privacy Policy
+              </a>
+            </div>
+            <p className="text-gray-500">
+              © 2025 ShowsCircle. All rights reserved.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
-}
+};
+
+export default Page;
